@@ -1,0 +1,227 @@
+scenario_id,intent,tone,key_facts,model_a_email,model_a_factual_faithfulness,model_a_tone_adherence,model_a_conciseness_structure,model_b_email,model_b_factual_faithfulness,model_b_tone_adherence,model_b_conciseness_structure
+S01,Request a detailed proposal with pricing and a timeline from a vendor.,formal,"We are requesting a detailed proposal for the planned CRM migration covering roughly 200 users. | The proposal should include a full pricing breakdown and an estimated delivery timeline. | A decision is expected by 15 July, and final budget approval is pending that review.","Subject: Request for Detailed Proposal: CRM Migration
+
+Dear Vendor,
+
+We are writing to request a detailed proposal for a planned CRM migration covering approximately 200 users. The proposal should include a comprehensive pricing breakdown and an estimated delivery timeline.
+
+Please note that a final decision is expected by 15 July, pending budget approval following our internal review. We would appreciate receiving the proposal in advance of this date to allow sufficient time for evaluation.
+
+We look forward to your response.
+
+Regards,
+[Your Name]",1.0,1.0,1.0,"Subject: Proposal request: CRM migration project
+
+To whom it may concern,
+
+We are moving forward with the planned CRM migration for our organization, which will involve approximately 200 users. Please provide a detailed proposal for this project, including a full pricing breakdown and an estimated delivery timeline.
+
+We expect to reach a decision by 15 July. Please note that final budget approval is pending your review of these materials.
+
+Regards,
+
+[Your Name]",1.0,1.0,0.8
+S02,Thank a former mentor and ask them to write a recommendation letter.,warm and sincere,"I am applying to the graduate program at ETH Zurich, with a deadline of 30 September. | We worked together on the river-sediment project last year. | I would value your perspective and am asking whether you would write a letter of recommendation.","Subject: Recommendation letter for ETH Zurich application
+
+Hi Professor Hartmann,
+
+I hope this message finds you well. I'm writing to let you know that I'm applying to the graduate program at ETH Zurich, with a deadline of 30 September.
+
+Our work together on the river-sediment project last year was a formative experience for me, and I would be grateful if you would consider writing a letter of recommendation. I believe your perspective on my research and collaboration would carry real weight with the admissions committee.
+
+I completely understand if your schedule doesn't allow it, but I wanted to ask given how much I valued your mentorship.
+
+Thank you for your time, and I hope we can catch up soon.
+
+Warm regards,
+[Your Name]",1.0,1.0,1.0,"Subject: Recommendation request: ETH Zurich application
+
+Hello,
+
+I hope you are doing well. I am currently preparing my application for the graduate program at ETH Zurich, and I find myself reflecting on our time working together on the river-sediment project last year. 
+
+Because of the guidance you provided during that project, I would truly value your perspective on my work. Would you be willing to write a letter of recommendation for my application? The deadline is 30 September. 
+
+I understand this is a significant request, so please let me know if you have the capacity to take this on. Regardless, thank you for your continued support.
+
+Best,
+
+[Your Name]",0.0,0.75,1.0
+S03,Escalate an ongoing production outage to the vendor's support lead and demand a status update.,urgent,"Our payment API has been returning 502 errors since 09:15 UTC, and every checkout is failing. | We opened ticket #SR-88210 forty minutes ago and have had no response. | We need an acknowledgement and a realistic ETA within the next 15 minutes.","Subject: URGENT: Payment API down — ticket #SR-88210 unanswered
+
+Hi,
+
+Our payment API has been returning 502 errors since 09:15 UTC. Every checkout is failing.
+
+We opened ticket #SR-88210 forty minutes ago and have received no response. We need an acknowledgement and a realistic ETA within the next 15 minutes.
+
+Please treat this as a P1.
+
+Regards,
+[Your Name]",1.0,1.0,1.0,"Subject: Urgent: Ongoing payment API outage - Ticket #SR-88210
+
+Our payment API has been returning 502 errors since 09:15 UTC, and every checkout is currently failing. 
+
+We opened ticket #SR-88210 forty minutes ago and have yet to receive a response. Given the impact on our operations, I need an acknowledgement of this issue and a realistic ETA for a fix within the next 15 minutes.
+
+Please prioritize this immediately.
+
+Regards,
+
+[Your Name]",1.0,1.0,0.8
+S04,Invite a coworker to an informal lunch to catch up.,casual and friendly,I'm back in the Dhaka office next Thursday. | I'm suggesting lunch at the new Thai place near Banani around 1 pm. | I'd like to hear how onboarding the new hires has been going.,"Subject: Lunch next Thursday?
+
+Hi,
+
+I'm back in the Dhaka office next Thursday and thought it'd be good to catch up. Want to grab lunch at the new Thai place near Banani around 1 pm?
+
+I'd love to hear how onboarding the new hires has been going.
+
+Let me know if that works.
+
+Best,
+[Your Name]",1.0,1.0,1.0,"Subject: Lunch next Thursday?
+
+Hi,
+
+I’ll be back in the Dhaka office next Thursday and would love to grab lunch. Are you free to try that new Thai place near Banani around 1 pm? I’m curious to hear how the onboarding process for the new hires has been going lately.
+
+Let me know if that works for you.
+
+Best,
+
+[Your Name]",1.0,1.0,1.0
+S05,Apologize to a teammate for missing a shared deadline and propose a recovery plan.,empathetic and accountable,I missed Friday's deadline for my section of the quarterly report. | The delay was my fault; I underestimated the data-cleaning work. | I will have my section finished and reviewed by Tuesday midday.,"Subject: Apology for missing the quarterly report deadline
+
+Hi,
+
+I want to apologize for missing Friday's deadline on my section of the quarterly report. The delay was entirely my fault—I underestimated how much time the data-cleaning work would take, and that's on me.
+
+I'm already working through it and will have my section finished and reviewed by Tuesday midday. I know this puts pressure on the rest of the team, and I'm sorry for that.
+
+Let me know if there's anything I can do to help smooth things out on your end.
+
+Regards,
+[Your Name]",1.0,1.0,1.0,"Subject: Update on the quarterly report
+
+Hi,
+
+I am writing to apologize for missing Friday's deadline for my section of the quarterly report. I underestimated the time required for the data-cleaning process, and the delay is entirely my fault.
+
+I have adjusted my schedule to prioritize this. I will have my section finished and fully reviewed by Tuesday midday. I appreciate your patience as I get this across the finish line.
+
+Best,
+
+[Your Name]",1.0,1.0,1.0
+S06,Politely decline a client's request to add features without adjusting timeline or budget.,firm but courteous,The client has asked to add multi-language support to the current sprint. | The agreed scope and the 30 June delivery date did not include this feature. | I can provide a separate estimate for it as a phase-two addition.,"Subject: Re: Multi-language support request
+
+Hi,
+
+Thank you for the suggestion to add multi-language support. I want to be straightforward: the agreed scope and 30 June delivery date were set without this feature included, and adding it now would require either an extension or additional budget to maintain quality.
+
+I'm happy to put together a separate estimate for multi-language support as a phase-two addition, which we can discuss once the current sprint wraps up.
+
+Let me know if you'd like me to draft that estimate.
+
+Best,
+[Your Name]",1.0,1.0,1.0,"Subject: Regarding the addition of multi-language support
+
+Hello,
+
+Thank you for the request to add multi-language support to the current sprint.
+
+As we discussed, the agreed-upon scope and the 30 June delivery date do not include this feature. Adding it at this stage would require adjustments to our current project plan that we aren't in a position to make.
+
+I am happy to provide a separate estimate for this work as a phase-two addition once the current delivery is complete. Let me know if you would like me to draft that for your review.
+
+Best,
+
+[Your Name]",0.0,0.5,1.0
+S07,Congratulate the engineering team on shipping a major release.,enthusiastic,"We shipped v2.0 of the platform last night, two days ahead of schedule. | The new search feature has already cut average query time by 60%. | Drinks are on the company this Friday to celebrate.","Subject: v2.0 is live — two days early
+
+Hi Team,
+
+We shipped v2.0 of the platform last night, two days ahead of schedule. That is a serious achievement, and it reflects the kind of execution that is hard to pull off under deadline.
+
+The new search feature is already showing a 60% reduction in average query time. That is a meaningful improvement for every user on the platform.
+
+Drinks are on the company this Friday. You earned it.
+
+Best,
+[Your Name]",1.0,0.75,1.0,"Subject: v2.0 release and performance update
+
+Hi Team,
+
+We shipped v2.0 of the platform last night, finishing two days ahead of schedule. The initial data looks great—the new search feature has already cut average query time by 60%.
+
+This was a heavy lift, and the results speak for themselves. To celebrate the launch, drinks are on the company this Friday.
+
+Best,
+
+[Your Name]",1.0,1.0,1.0
+S08,Cold-email a researcher to propose a collaboration.,confident and persuasive,I read their recent paper on LLM-guided hyperparameter optimization and found it compelling. | I have built a comparable pipeline for white blood cell image classification with reproducible results. | I would like a 20-minute call to explore a possible joint benchmark study.,"Subject: Collaboration on LLM-guided hyperparameter optimization
+
+Hi,
+
+I read your recent paper on LLM-guided hyperparameter optimization and found the approach compelling. I've built a comparable pipeline for white blood cell image classification with reproducible results, and I think there's a natural overlap worth exploring.
+
+I'd like to propose a 20-minute call to discuss a possible joint benchmark study. I believe combining our work could yield a stronger, more generalizable framework than either of us could produce alone.
+
+Let me know if you're open to a conversation.
+
+Best,
+[Your Name]",1.0,0.75,1.0,"Subject: Collaboration inquiry: LLM-guided optimization
+
+I recently read your paper on LLM-guided hyperparameter optimization and found the methodology compelling. 
+
+I have built a comparable pipeline for white blood cell image classification that is yielding reproducible results. Given the overlap in our approaches, I believe there is an opportunity to combine our findings. 
+
+I would like to propose a 20-minute call to explore the potential for a joint benchmark study. Let me know if you have any availability in the coming weeks to discuss this.
+
+Regards,
+
+[Your Name]",1.0,0.5,0.8
+S09,Confirm a meeting time and share the agenda.,direct and concise,I'm confirming our meeting for Wednesday at 3 pm. | It will be a 30-minute call on the Q3 roadmap. | I'll send the Google Meet link the morning of the meeting.,"Subject: Confirming our Wednesday meeting
+
+Hi,
+
+Just confirming our meeting for Wednesday at 3 pm. We'll keep it to 30 minutes to discuss the Q3 roadmap.
+
+I'll send over the Google Meet link the morning of the meeting.
+
+Best,
+[Your Name]",1.0,1.0,1.0,"Subject: Meeting confirmation: Q3 roadmap
+
+Hello,
+
+I am confirming our 30-minute meeting this Wednesday at 3 pm to discuss the Q3 roadmap. 
+
+I will send the Google Meet link the morning of the meeting. 
+
+Regards,
+
+[Your Name]",1.0,1.0,1.0
+S10,Inform your manager that a project milestone will slip and propose a mitigation.,diplomatic and measured,"The data-labeling vendor delivered only 60% of the annotations on time. | As a result, model training will start about a week later than planned. | I'm proposing we parallelize the evaluation setup now to recover most of the lost time.","Subject: Timeline update on model training
+
+Hi,
+
+I wanted to flag that the data-labeling vendor has delivered only 60% of the annotations on schedule. Because of this, model training will start about a week later than we had planned.
+
+To recover most of the lost time, I'd like to begin setting up the evaluation pipeline in parallel now, so it's ready the moment training data is complete. This should keep the overall project close to the original timeline.
+
+Happy to discuss if you'd like to adjust priorities.
+
+Best,
+[Your Name]",0.0,0.0,1.0,"Subject: Update on project timeline and mitigation plan
+
+Hi,
+
+I am writing to let you know that our model training will start about a week later than planned. The data-labeling vendor delivered only 60% of the annotations on time, which has affected our current schedule.
+
+To recover most of this lost time, I propose we parallelize the evaluation setup now. This should allow us to stay on track once the remaining data arrives. 
+
+Let me know if you have any questions or if you would like to discuss this approach further.
+
+Best,
+
+[Your Name]",1.0,1.0,1.0

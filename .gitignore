@@ -1,0 +1,11 @@
+# Secrets
+.env
+.env*
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Local LLM response cache (resumability; not a deliverable)
+.llm_cache.json

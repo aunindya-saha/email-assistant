@@ -1,0 +1,112 @@
+[
+  {
+    "id": "S01",
+    "intent": "Request a detailed proposal with pricing and a timeline from a vendor.",
+    "facts": [
+      "We are requesting a detailed proposal for the planned CRM migration covering roughly 200 users.",
+      "The proposal should include a full pricing breakdown and an estimated delivery timeline.",
+      "A decision is expected by 15 July, and final budget approval is pending that review."
+    ],
+    "tone": "formal",
+    "human_reference_email": "Subject: Request for a detailed proposal - CRM migration\n\nDear Mr. Okonkwo,\n\nFollowing our recent discussions, I would like to request a detailed proposal for the planned CRM migration, which will cover approximately 200 users. To support our internal review, could the proposal include a full pricing breakdown and an estimated delivery timeline?\n\nWe are working toward a decision by 15 July, and final budget approval is currently pending that review. I would be grateful to receive the document at your earliest convenience.\n\nYours sincerely,\n[Your Name]"
+  },
+  {
+    "id": "S02",
+    "intent": "Thank a former mentor and ask them to write a recommendation letter.",
+    "facts": [
+      "I am applying to the graduate program at ETH Zurich, with a deadline of 30 September.",
+      "We worked together on the river-sediment project last year.",
+      "I would value your perspective and am asking whether you would write a letter of recommendation."
+    ],
+    "tone": "warm and sincere",
+    "human_reference_email": "Subject: A thank-you and a small request\n\nDear Professor Lin,\n\nI hope you're well. I wanted to thank you again for your mentorship during the river-sediment project last year - it genuinely shaped how I approach research.\n\nI'm now applying to the graduate program at ETH Zurich, with a deadline of 30 September, and I would be honoured if you would consider writing a letter of recommendation. Your perspective on my work would mean a great deal.\n\nI'm happy to share my materials whenever convenient.\n\nWith gratitude,\n[Your Name]"
+  },
+  {
+    "id": "S03",
+    "intent": "Escalate an ongoing production outage to the vendor's support lead and demand a status update.",
+    "facts": [
+      "Our payment API has been returning 502 errors since 09:15 UTC, and every checkout is failing.",
+      "We opened ticket #SR-88210 forty minutes ago and have had no response.",
+      "We need an acknowledgement and a realistic ETA within the next 15 minutes."
+    ],
+    "tone": "urgent",
+    "human_reference_email": "Subject: URGENT - payment API outage, ticket #SR-88210, no response\n\nDear Support Lead,\n\nOur payment API has been returning 502 errors since 09:15 UTC, and every checkout is currently failing. We opened ticket #SR-88210 forty minutes ago and have had no response.\n\nThis is a full, revenue-impacting outage. We need an acknowledgement and a realistic ETA within the next 15 minutes. Please escalate immediately and confirm who is now owning the incident.\n\nI'm available on this thread or by phone right away.\n\nRegards,\n[Your Name]"
+  },
+  {
+    "id": "S04",
+    "intent": "Invite a coworker to an informal lunch to catch up.",
+    "facts": [
+      "I'm back in the Dhaka office next Thursday.",
+      "I'm suggesting lunch at the new Thai place near Banani around 1 pm.",
+      "I'd like to hear how onboarding the new hires has been going."
+    ],
+    "tone": "casual and friendly",
+    "human_reference_email": "Subject: Lunch next Thursday?\n\nHi Rafi,\n\nI'm back in the Dhaka office next Thursday and would love to catch up - want to grab lunch? There's a new Thai place near Banani I've been meaning to try, maybe around 1 pm?\n\nI'd also love to hear how onboarding the new hires has been going on your end.\n\nLet me know if that works for you!\n\nCheers,\n[Your Name]"
+  },
+  {
+    "id": "S05",
+    "intent": "Apologize to a teammate for missing a shared deadline and propose a recovery plan.",
+    "facts": [
+      "I missed Friday's deadline for my section of the quarterly report.",
+      "The delay was my fault; I underestimated the data-cleaning work.",
+      "I will have my section finished and reviewed by Tuesday midday."
+    ],
+    "tone": "empathetic and accountable",
+    "human_reference_email": "Subject: My apologies on the quarterly report section\n\nHi Nadia,\n\nI want to apologize for missing Friday's deadline on my section of the quarterly report. That delay was my fault - I underestimated how much data-cleaning the section needed, and I should have flagged it sooner.\n\nI know it affects your timeline, and I'm sorry for the added pressure. I'll have my section finished and reviewed by Tuesday midday, and I'll keep you posted before then if anything changes.\n\nThank you for your patience.\n\nSincerely,\n[Your Name]"
+  },
+  {
+    "id": "S06",
+    "intent": "Politely decline a client's request to add features without adjusting timeline or budget.",
+    "facts": [
+      "The client has asked to add multi-language support to the current sprint.",
+      "The agreed scope and the 30 June delivery date did not include this feature.",
+      "I can provide a separate estimate for it as a phase-two addition."
+    ],
+    "tone": "firm but courteous",
+    "human_reference_email": "Subject: Re: Adding multi-language support\n\nDear Mr. Haque,\n\nThank you for the suggestion - multi-language support is a valuable addition. I do need to be clear, though: it falls outside the scope we agreed for the current sprint, and adding it now would put the 30 June delivery date at risk.\n\nRather than compromise that commitment, I'd recommend treating it as a phase-two item. I'm happy to put together a separate estimate for it this week so you can plan it properly.\n\nBest regards,\n[Your Name]"
+  },
+  {
+    "id": "S07",
+    "intent": "Congratulate the engineering team on shipping a major release.",
+    "facts": [
+      "We shipped v2.0 of the platform last night, two days ahead of schedule.",
+      "The new search feature has already cut average query time by 60%.",
+      "Drinks are on the company this Friday to celebrate."
+    ],
+    "tone": "enthusiastic",
+    "human_reference_email": "Subject: We shipped v2.0 - incredible work!\n\nHi team,\n\nI'm thrilled to share that we shipped v2.0 of the platform last night - and two days ahead of schedule, no less. That's a real testament to how hard everyone pushed.\n\nThe early numbers are already fantastic: the new search feature has cut average query time by 60%. Users are going to feel that immediately.\n\nTo celebrate, drinks are on the company this Friday. Come raise a glass - you've earned it.\n\nCongratulations again,\n[Your Name]"
+  },
+  {
+    "id": "S08",
+    "intent": "Cold-email a researcher to propose a collaboration.",
+    "facts": [
+      "I read their recent paper on LLM-guided hyperparameter optimization and found it compelling.",
+      "I have built a comparable pipeline for white blood cell image classification with reproducible results.",
+      "I would like a 20-minute call to explore a possible joint benchmark study."
+    ],
+    "tone": "confident and persuasive",
+    "human_reference_email": "Subject: Collaboration on LLM-guided HPO benchmarking?\n\nDear Dr. Moreau,\n\nI recently read your paper on LLM-guided hyperparameter optimization and found the approach genuinely compelling. I'm working in the same direction: I've built a comparable pipeline for white blood cell image classification, with fully reproducible results.\n\nI think there's a strong case for a joint benchmark study comparing our approaches on a shared task - the kind of result that would be hard for either of us to produce alone.\n\nWould you be open to a 20-minute call to explore it?\n\nBest regards,\n[Your Name]"
+  },
+  {
+    "id": "S09",
+    "intent": "Confirm a meeting time and share the agenda.",
+    "facts": [
+      "I'm confirming our meeting for Wednesday at 3 pm.",
+      "It will be a 30-minute call on the Q3 roadmap.",
+      "I'll send the Google Meet link the morning of the meeting."
+    ],
+    "tone": "direct and concise",
+    "human_reference_email": "Subject: Confirmed - Wednesday 3 pm, Q3 roadmap\n\nHi Priya,\n\nConfirming our meeting for Wednesday at 3 pm. It'll be a 30-minute call to walk through the Q3 roadmap.\n\nI'll send the Google Meet link the morning of. Let me know if anything changes.\n\nThanks,\n[Your Name]"
+  },
+  {
+    "id": "S10",
+    "intent": "Inform your manager that a project milestone will slip and propose a mitigation.",
+    "facts": [
+      "The data-labeling vendor delivered only 60% of the annotations on time.",
+      "As a result, model training will start about a week later than planned.",
+      "I'm proposing we parallelize the evaluation setup now to recover most of the lost time."
+    ],
+    "tone": "diplomatic and measured",
+    "human_reference_email": "Subject: Update on the labeling timeline - and a plan\n\nHi Tanvir,\n\nI want to flag a timeline issue early. Our data-labeling vendor delivered only 60% of the annotations on schedule, which means model training will start about a week later than we planned.\n\nI don't think this needs to cost us a full week, though. I'd propose we parallelize the evaluation setup now, while the remaining annotations come in, so we recover most of the lost time.\n\nHappy to walk through the details whenever suits you.\n\nBest,\n[Your Name]"
+  }
+]

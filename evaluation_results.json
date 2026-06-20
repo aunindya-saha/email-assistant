@@ -1,0 +1,1221 @@
+{
+  "config": {
+    "model_a": "openrouter/owl-alpha",
+    "model_b": "gemini-3.1-flash-lite",
+    "judge_model": "openai/gpt-oss-120b:free",
+    "backend": "live"
+  },
+  "metric_definitions": {
+    "factual_faithfulness": {
+      "focus": "Fact Recall + Hallucination control",
+      "method": "Grounded LLM-as-a-judge (temperature 0)",
+      "definition": "Measures whether the email conveys EVERY supplied key fact, and penalises fabricated concrete commitments (invented dates, prices, names, numbers, guarantees) not supported by the facts.",
+      "logic": "recall = facts_present / facts_total. penalty = min(num_hallucinations * 0.1, 0.3). score = clamp(recall - penalty) in [0,1].",
+      "range": "0.0 (no facts conveyed) -> 1.0 (all facts, no hallucinations)"
+    },
+    "tone_adherence": {
+      "focus": "Tone Accuracy",
+      "method": "Rubric LLM-as-a-judge (temperature 0)",
+      "definition": "Measures how well the email's actual tone matches the requested target tone (e.g. formal, urgent, empathetic).",
+      "logic": "Judge identifies the email's actual tone (3-5 words), then rates the match 1-5. score = (rating - 1) / 4, min-max normalised to [0,1].",
+      "range": "0.0 (opposite/no match) -> 1.0 (perfectly embodies target tone)"
+    },
+    "conciseness_structure": {
+      "focus": "Conciseness + Format Adherence",
+      "method": "Deterministic Python (no LLM)",
+      "definition": "Measures email structure (subject, greeting, sign-off present) and conciseness (penalises verbosity beyond a professional length).",
+      "logic": "structure_score = (has_subject + has_greeting + has_signoff) / 3. verbosity_score = 1.0 up to 150 words, decaying linearly to 0.0 at 300 words. score = 0.6 * structure + 0.4 * verbosity.",
+      "range": "0.0 (no structure / very verbose) -> 1.0 (well-formed + concise)"
+    }
+  },
+  "calibration": {
+    "aggregate": {
+      "factual_faithfulness": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 10
+      },
+      "tone_adherence": {
+        "mean": 0.875,
+        "std": 0.3173,
+        "n": 10
+      },
+      "conciseness_structure": {
+        "mean": 0.98,
+        "std": 0.0632,
+        "n": 10
+      },
+      "overall": {
+        "mean": 0.9517
+      }
+    },
+    "raw": [
+      {
+        "factual_faithfulness": 1.0,
+        "tone_adherence": 1.0,
+        "conciseness_structure": 1.0
+      },
+      {
+        "factual_faithfulness": 1.0,
+        "tone_adherence": 1.0,
+        "conciseness_structure": 1.0
+      },
+      {
+        "factual_faithfulness": 1.0,
+        "tone_adherence": 1.0,
+        "conciseness_structure": 1.0
+      },
+      {
+        "factual_faithfulness": 1.0,
+        "tone_adherence": 1.0,
+        "conciseness_structure": 1.0
+      },
+      {
+        "factual_faithfulness": 1.0,
+        "tone_adherence": 0.0,
+        "conciseness_structure": 1.0
+      },
+      {
+        "factual_faithfulness": 1.0,
+        "tone_adherence": 1.0,
+        "conciseness_structure": 1.0
+      },
+      {
+        "factual_faithfulness": 1.0,
+        "tone_adherence": 1.0,
+        "conciseness_structure": 0.8
+      },
+      {
+        "factual_faithfulness": 1.0,
+        "tone_adherence": 1.0,
+        "conciseness_structure": 1.0
+      },
+      {
+        "factual_faithfulness": 1.0,
+        "tone_adherence": 1.0,
+        "conciseness_structure": 1.0
+      },
+      {
+        "factual_faithfulness": 1.0,
+        "tone_adherence": 0.75,
+        "conciseness_structure": 1.0
+      }
+    ]
+  },
+  "models": {
+    "model_a": {
+      "model": "openrouter/owl-alpha",
+      "aggregate": {
+        "factual_faithfulness": {
+          "mean": 0.9,
+          "std": 0.3162,
+          "n": 10
+        },
+        "tone_adherence": {
+          "mean": 0.85,
+          "std": 0.3162,
+          "n": 10
+        },
+        "conciseness_structure": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 10
+        },
+        "overall": {
+          "mean": 0.9167
+        }
+      },
+      "scenarios": [
+        {
+          "id": "S01",
+          "intent": "Request a detailed proposal with pricing and a timeline from a vendor.",
+          "tone": "formal",
+          "facts": [
+            "We are requesting a detailed proposal for the planned CRM migration covering roughly 200 users.",
+            "The proposal should include a full pricing breakdown and an estimated delivery timeline.",
+            "A decision is expected by 15 July, and final budget approval is pending that review."
+          ],
+          "generated_email": "Subject: Request for Detailed Proposal: CRM Migration\n\nDear Vendor,\n\nWe are writing to request a detailed proposal for a planned CRM migration covering approximately 200 users. The proposal should include a comprehensive pricing breakdown and an estimated delivery timeline.\n\nPlease note that a final decision is expected by 15 July, pending budget approval following our internal review. We would appreciate receiving the proposal in advance of this date to allow sufficient time for evaluation.\n\nWe look forward to your response.\n\nRegards,\n[Your Name]",
+          "scores": {
+            "factual_faithfulness": 1.0,
+            "tone_adherence": 1.0,
+            "conciseness_structure": 1.0
+          },
+          "details": {
+            "factual_faithfulness": {
+              "recall": 1.0,
+              "facts_present": 3,
+              "facts_total": 3,
+              "hallucinations": [],
+              "penalty": 0.0,
+              "judge_raw": {
+                "fact_checks": [
+                  {
+                    "index": 1,
+                    "present": true
+                  },
+                  {
+                    "index": 2,
+                    "present": true
+                  },
+                  {
+                    "index": 3,
+                    "present": true
+                  }
+                ],
+                "hallucinations": []
+              }
+            },
+            "tone_adherence": {
+              "rating_1_5": 5.0,
+              "target_tone": "formal",
+              "detected_tone": "formal and concise"
+            },
+            "conciseness_structure": {
+              "has_subject": true,
+              "has_greeting": true,
+              "has_signoff": true,
+              "structure_score": 1.0,
+              "word_count": 83,
+              "verbosity_score": 1.0
+            }
+          }
+        },
+        {
+          "id": "S02",
+          "intent": "Thank a former mentor and ask them to write a recommendation letter.",
+          "tone": "warm and sincere",
+          "facts": [
+            "I am applying to the graduate program at ETH Zurich, with a deadline of 30 September.",
+            "We worked together on the river-sediment project last year.",
+            "I would value your perspective and am asking whether you would write a letter of recommendation."
+          ],
+          "generated_email": "Subject: Recommendation letter for ETH Zurich application\n\nHi Professor Hartmann,\n\nI hope this message finds you well. I'm writing to let you know that I'm applying to the graduate program at ETH Zurich, with a deadline of 30 September.\n\nOur work together on the river-sediment project last year was a formative experience for me, and I would be grateful if you would consider writing a letter of recommendation. I believe your perspective on my research and collaboration would carry real weight with the admissions committee.\n\nI completely understand if your schedule doesn't allow it, but I wanted to ask given how much I valued your mentorship.\n\nThank you for your time, and I hope we can catch up soon.\n\nWarm regards,\n[Your Name]",
+          "scores": {
+            "factual_faithfulness": 1.0,
+            "tone_adherence": 1.0,
+            "conciseness_structure": 1.0
+          },
+          "details": {
+            "factual_faithfulness": {
+              "recall": 1.0,
+              "facts_present": 3,
+              "facts_total": 3,
+              "hallucinations": [],
+              "penalty": 0.0,
+              "judge_raw": {
+                "fact_checks": [
+                  {
+                    "index": 1,
+                    "present": true
+                  },
+                  {
+                    "index": 2,
+                    "present": true
+                  },
+                  {
+                    "index": 3,
+                    "present": true
+                  }
+                ],
+                "hallucinations": []
+              }
+            },
+            "tone_adherence": {
+              "rating_1_5": 5.0,
+              "target_tone": "warm and sincere",
+              "detected_tone": "warm and sincere"
+            },
+            "conciseness_structure": {
+              "has_subject": true,
+              "has_greeting": true,
+              "has_signoff": true,
+              "structure_score": 1.0,
+              "word_count": 127,
+              "verbosity_score": 1.0
+            }
+          }
+        },
+        {
+          "id": "S03",
+          "intent": "Escalate an ongoing production outage to the vendor's support lead and demand a status update.",
+          "tone": "urgent",
+          "facts": [
+            "Our payment API has been returning 502 errors since 09:15 UTC, and every checkout is failing.",
+            "We opened ticket #SR-88210 forty minutes ago and have had no response.",
+            "We need an acknowledgement and a realistic ETA within the next 15 minutes."
+          ],
+          "generated_email": "Subject: URGENT: Payment API down — ticket #SR-88210 unanswered\n\nHi,\n\nOur payment API has been returning 502 errors since 09:15 UTC. Every checkout is failing.\n\nWe opened ticket #SR-88210 forty minutes ago and have received no response. We need an acknowledgement and a realistic ETA within the next 15 minutes.\n\nPlease treat this as a P1.\n\nRegards,\n[Your Name]",
+          "scores": {
+            "factual_faithfulness": 1.0,
+            "tone_adherence": 1.0,
+            "conciseness_structure": 1.0
+          },
+          "details": {
+            "factual_faithfulness": {
+              "recall": 1.0,
+              "facts_present": 3,
+              "facts_total": 3,
+              "hallucinations": [],
+              "penalty": 0.0,
+              "judge_raw": {
+                "fact_checks": [
+                  {
+                    "index": 1,
+                    "present": true
+                  },
+                  {
+                    "index": 2,
+                    "present": true
+                  },
+                  {
+                    "index": 3,
+                    "present": true
+                  }
+                ],
+                "hallucinations": []
+              }
+            },
+            "tone_adherence": {
+              "rating_1_5": 5.0,
+              "target_tone": "urgent",
+              "detected_tone": "urgent and demanding"
+            },
+            "conciseness_structure": {
+              "has_subject": true,
+              "has_greeting": true,
+              "has_signoff": true,
+              "structure_score": 1.0,
+              "word_count": 61,
+              "verbosity_score": 1.0
+            }
+          }
+        },
+        {
+          "id": "S04",
+          "intent": "Invite a coworker to an informal lunch to catch up.",
+          "tone": "casual and friendly",
+          "facts": [
+            "I'm back in the Dhaka office next Thursday.",
+            "I'm suggesting lunch at the new Thai place near Banani around 1 pm.",
+            "I'd like to hear how onboarding the new hires has been going."
+          ],
+          "generated_email": "Subject: Lunch next Thursday?\n\nHi,\n\nI'm back in the Dhaka office next Thursday and thought it'd be good to catch up. Want to grab lunch at the new Thai place near Banani around 1 pm?\n\nI'd love to hear how onboarding the new hires has been going.\n\nLet me know if that works.\n\nBest,\n[Your Name]",
+          "scores": {
+            "factual_faithfulness": 1.0,
+            "tone_adherence": 1.0,
+            "conciseness_structure": 1.0
+          },
+          "details": {
+            "factual_faithfulness": {
+              "recall": 1.0,
+              "facts_present": 3,
+              "facts_total": 3,
+              "hallucinations": [],
+              "penalty": 0.0,
+              "judge_raw": {
+                "fact_checks": [
+                  {
+                    "index": 1,
+                    "present": true
+                  },
+                  {
+                    "index": 2,
+                    "present": true
+                  },
+                  {
+                    "index": 3,
+                    "present": true
+                  }
+                ],
+                "hallucinations": []
+              }
+            },
+            "tone_adherence": {
+              "rating_1_5": 5.0,
+              "target_tone": "casual and friendly",
+              "detected_tone": "casual and friendly"
+            },
+            "conciseness_structure": {
+              "has_subject": true,
+              "has_greeting": true,
+              "has_signoff": true,
+              "structure_score": 1.0,
+              "word_count": 59,
+              "verbosity_score": 1.0
+            }
+          }
+        },
+        {
+          "id": "S05",
+          "intent": "Apologize to a teammate for missing a shared deadline and propose a recovery plan.",
+          "tone": "empathetic and accountable",
+          "facts": [
+            "I missed Friday's deadline for my section of the quarterly report.",
+            "The delay was my fault; I underestimated the data-cleaning work.",
+            "I will have my section finished and reviewed by Tuesday midday."
+          ],
+          "generated_email": "Subject: Apology for missing the quarterly report deadline\n\nHi,\n\nI want to apologize for missing Friday's deadline on my section of the quarterly report. The delay was entirely my fault—I underestimated how much time the data-cleaning work would take, and that's on me.\n\nI'm already working through it and will have my section finished and reviewed by Tuesday midday. I know this puts pressure on the rest of the team, and I'm sorry for that.\n\nLet me know if there's anything I can do to help smooth things out on your end.\n\nRegards,\n[Your Name]",
+          "scores": {
+            "factual_faithfulness": 1.0,
+            "tone_adherence": 1.0,
+            "conciseness_structure": 1.0
+          },
+          "details": {
+            "factual_faithfulness": {
+              "recall": 1.0,
+              "facts_present": 3,
+              "facts_total": 3,
+              "hallucinations": [],
+              "penalty": 0.0,
+              "judge_raw": {
+                "fact_checks": [
+                  {
+                    "index": 1,
+                    "present": true
+                  },
+                  {
+                    "index": 2,
+                    "present": true
+                  },
+                  {
+                    "index": 3,
+                    "present": true
+                  }
+                ],
+                "hallucinations": []
+              }
+            },
+            "tone_adherence": {
+              "rating_1_5": 5.0,
+              "target_tone": "empathetic and accountable",
+              "detected_tone": "empathetic and accountable"
+            },
+            "conciseness_structure": {
+              "has_subject": true,
+              "has_greeting": true,
+              "has_signoff": true,
+              "structure_score": 1.0,
+              "word_count": 102,
+              "verbosity_score": 1.0
+            }
+          }
+        },
+        {
+          "id": "S06",
+          "intent": "Politely decline a client's request to add features without adjusting timeline or budget.",
+          "tone": "firm but courteous",
+          "facts": [
+            "The client has asked to add multi-language support to the current sprint.",
+            "The agreed scope and the 30 June delivery date did not include this feature.",
+            "I can provide a separate estimate for it as a phase-two addition."
+          ],
+          "generated_email": "Subject: Re: Multi-language support request\n\nHi,\n\nThank you for the suggestion to add multi-language support. I want to be straightforward: the agreed scope and 30 June delivery date were set without this feature included, and adding it now would require either an extension or additional budget to maintain quality.\n\nI'm happy to put together a separate estimate for multi-language support as a phase-two addition, which we can discuss once the current sprint wraps up.\n\nLet me know if you'd like me to draft that estimate.\n\nBest,\n[Your Name]",
+          "scores": {
+            "factual_faithfulness": 1.0,
+            "tone_adherence": 1.0,
+            "conciseness_structure": 1.0
+          },
+          "details": {
+            "factual_faithfulness": {
+              "recall": 1.0,
+              "facts_present": 3,
+              "facts_total": 3,
+              "hallucinations": [],
+              "penalty": 0.0,
+              "judge_raw": {
+                "fact_checks": [
+                  {
+                    "index": 1,
+                    "present": true
+                  },
+                  {
+                    "index": 2,
+                    "present": true
+                  },
+                  {
+                    "index": 3,
+                    "present": true
+                  }
+                ],
+                "hallucinations": []
+              }
+            },
+            "tone_adherence": {
+              "rating_1_5": 5.0,
+              "target_tone": "firm but courteous",
+              "detected_tone": "firm and courteous"
+            },
+            "conciseness_structure": {
+              "has_subject": true,
+              "has_greeting": true,
+              "has_signoff": true,
+              "structure_score": 1.0,
+              "word_count": 94,
+              "verbosity_score": 1.0
+            }
+          }
+        },
+        {
+          "id": "S07",
+          "intent": "Congratulate the engineering team on shipping a major release.",
+          "tone": "enthusiastic",
+          "facts": [
+            "We shipped v2.0 of the platform last night, two days ahead of schedule.",
+            "The new search feature has already cut average query time by 60%.",
+            "Drinks are on the company this Friday to celebrate."
+          ],
+          "generated_email": "Subject: v2.0 is live — two days early\n\nHi Team,\n\nWe shipped v2.0 of the platform last night, two days ahead of schedule. That is a serious achievement, and it reflects the kind of execution that is hard to pull off under deadline.\n\nThe new search feature is already showing a 60% reduction in average query time. That is a meaningful improvement for every user on the platform.\n\nDrinks are on the company this Friday. You earned it.\n\nBest,\n[Your Name]",
+          "scores": {
+            "factual_faithfulness": 1.0,
+            "tone_adherence": 0.75,
+            "conciseness_structure": 1.0
+          },
+          "details": {
+            "factual_faithfulness": {
+              "recall": 1.0,
+              "facts_present": 3,
+              "facts_total": 3,
+              "hallucinations": [],
+              "penalty": 0.0,
+              "judge_raw": {
+                "fact_checks": [
+                  {
+                    "index": 1,
+                    "present": true
+                  },
+                  {
+                    "index": 2,
+                    "present": true
+                  },
+                  {
+                    "index": 3,
+                    "present": true
+                  }
+                ],
+                "hallucinations": []
+              }
+            },
+            "tone_adherence": {
+              "rating_1_5": 4.0,
+              "target_tone": "enthusiastic",
+              "detected_tone": "enthusiastic and celebratory"
+            },
+            "conciseness_structure": {
+              "has_subject": true,
+              "has_greeting": true,
+              "has_signoff": true,
+              "structure_score": 1.0,
+              "word_count": 82,
+              "verbosity_score": 1.0
+            }
+          }
+        },
+        {
+          "id": "S08",
+          "intent": "Cold-email a researcher to propose a collaboration.",
+          "tone": "confident and persuasive",
+          "facts": [
+            "I read their recent paper on LLM-guided hyperparameter optimization and found it compelling.",
+            "I have built a comparable pipeline for white blood cell image classification with reproducible results.",
+            "I would like a 20-minute call to explore a possible joint benchmark study."
+          ],
+          "generated_email": "Subject: Collaboration on LLM-guided hyperparameter optimization\n\nHi,\n\nI read your recent paper on LLM-guided hyperparameter optimization and found the approach compelling. I've built a comparable pipeline for white blood cell image classification with reproducible results, and I think there's a natural overlap worth exploring.\n\nI'd like to propose a 20-minute call to discuss a possible joint benchmark study. I believe combining our work could yield a stronger, more generalizable framework than either of us could produce alone.\n\nLet me know if you're open to a conversation.\n\nBest,\n[Your Name]",
+          "scores": {
+            "factual_faithfulness": 1.0,
+            "tone_adherence": 0.75,
+            "conciseness_structure": 1.0
+          },
+          "details": {
+            "factual_faithfulness": {
+              "recall": 1.0,
+              "facts_present": 3,
+              "facts_total": 3,
+              "hallucinations": [],
+              "penalty": 0.0,
+              "judge_raw": {
+                "fact_checks": [
+                  {
+                    "index": 1,
+                    "present": true
+                  },
+                  {
+                    "index": 2,
+                    "present": true
+                  },
+                  {
+                    "index": 3,
+                    "present": true
+                  }
+                ],
+                "hallucinations": []
+              }
+            },
+            "tone_adherence": {
+              "rating_1_5": 4.0,
+              "target_tone": "confident and persuasive",
+              "detected_tone": "confident and persuasive"
+            },
+            "conciseness_structure": {
+              "has_subject": true,
+              "has_greeting": true,
+              "has_signoff": true,
+              "structure_score": 1.0,
+              "word_count": 96,
+              "verbosity_score": 1.0
+            }
+          }
+        },
+        {
+          "id": "S09",
+          "intent": "Confirm a meeting time and share the agenda.",
+          "tone": "direct and concise",
+          "facts": [
+            "I'm confirming our meeting for Wednesday at 3 pm.",
+            "It will be a 30-minute call on the Q3 roadmap.",
+            "I'll send the Google Meet link the morning of the meeting."
+          ],
+          "generated_email": "Subject: Confirming our Wednesday meeting\n\nHi,\n\nJust confirming our meeting for Wednesday at 3 pm. We'll keep it to 30 minutes to discuss the Q3 roadmap.\n\nI'll send over the Google Meet link the morning of the meeting.\n\nBest,\n[Your Name]",
+          "scores": {
+            "factual_faithfulness": 1.0,
+            "tone_adherence": 1.0,
+            "conciseness_structure": 1.0
+          },
+          "details": {
+            "factual_faithfulness": {
+              "recall": 1.0,
+              "facts_present": 3,
+              "facts_total": 3,
+              "hallucinations": [],
+              "penalty": 0.0,
+              "judge_raw": {
+                "fact_checks": [
+                  {
+                    "index": 1,
+                    "present": true
+                  },
+                  {
+                    "index": 2,
+                    "present": true
+                  },
+                  {
+                    "index": 3,
+                    "present": true
+                  }
+                ],
+                "hallucinations": []
+              }
+            },
+            "tone_adherence": {
+              "rating_1_5": 5.0,
+              "target_tone": "direct and concise",
+              "detected_tone": "direct and concise"
+            },
+            "conciseness_structure": {
+              "has_subject": true,
+              "has_greeting": true,
+              "has_signoff": true,
+              "structure_score": 1.0,
+              "word_count": 43,
+              "verbosity_score": 1.0
+            }
+          }
+        },
+        {
+          "id": "S10",
+          "intent": "Inform your manager that a project milestone will slip and propose a mitigation.",
+          "tone": "diplomatic and measured",
+          "facts": [
+            "The data-labeling vendor delivered only 60% of the annotations on time.",
+            "As a result, model training will start about a week later than planned.",
+            "I'm proposing we parallelize the evaluation setup now to recover most of the lost time."
+          ],
+          "generated_email": "Subject: Timeline update on model training\n\nHi,\n\nI wanted to flag that the data-labeling vendor has delivered only 60% of the annotations on schedule. Because of this, model training will start about a week later than we had planned.\n\nTo recover most of the lost time, I'd like to begin setting up the evaluation pipeline in parallel now, so it's ready the moment training data is complete. This should keep the overall project close to the original timeline.\n\nHappy to discuss if you'd like to adjust priorities.\n\nBest,\n[Your Name]",
+          "scores": {
+            "factual_faithfulness": 0.0,
+            "tone_adherence": 0.0,
+            "conciseness_structure": 1.0
+          },
+          "details": {
+            "factual_faithfulness": {
+              "recall": 0.0,
+              "facts_present": 0,
+              "facts_total": 3,
+              "hallucinations": [],
+              "penalty": 0.0,
+              "judge_raw": {
+                "fact_checks": [],
+                "hallucinations": []
+              }
+            },
+            "tone_adherence": {
+              "rating_1_5": 1.0,
+              "target_tone": "diplomatic and measured",
+              "detected_tone": "unknown"
+            },
+            "conciseness_structure": {
+              "has_subject": true,
+              "has_greeting": true,
+              "has_signoff": true,
+              "structure_score": 1.0,
+              "word_count": 94,
+              "verbosity_score": 1.0
+            }
+          }
+        }
+      ]
+    },
+    "model_b": {
+      "model": "gemini-3.1-flash-lite",
+      "aggregate": {
+        "factual_faithfulness": {
+          "mean": 0.8,
+          "std": 0.4216,
+          "n": 10
+        },
+        "tone_adherence": {
+          "mean": 0.875,
+          "std": 0.2125,
+          "n": 10
+        },
+        "conciseness_structure": {
+          "mean": 0.94,
+          "std": 0.0966,
+          "n": 10
+        },
+        "overall": {
+          "mean": 0.8717
+        }
+      },
+      "scenarios": [
+        {
+          "id": "S01",
+          "intent": "Request a detailed proposal with pricing and a timeline from a vendor.",
+          "tone": "formal",
+          "facts": [
+            "We are requesting a detailed proposal for the planned CRM migration covering roughly 200 users.",
+            "The proposal should include a full pricing breakdown and an estimated delivery timeline.",
+            "A decision is expected by 15 July, and final budget approval is pending that review."
+          ],
+          "generated_email": "Subject: Proposal request: CRM migration project\n\nTo whom it may concern,\n\nWe are moving forward with the planned CRM migration for our organization, which will involve approximately 200 users. Please provide a detailed proposal for this project, including a full pricing breakdown and an estimated delivery timeline.\n\nWe expect to reach a decision by 15 July. Please note that final budget approval is pending your review of these materials.\n\nRegards,\n\n[Your Name]",
+          "scores": {
+            "factual_faithfulness": 1.0,
+            "tone_adherence": 1.0,
+            "conciseness_structure": 0.8
+          },
+          "details": {
+            "factual_faithfulness": {
+              "recall": 1.0,
+              "facts_present": 3,
+              "facts_total": 3,
+              "hallucinations": [],
+              "penalty": 0.0,
+              "judge_raw": {
+                "fact_checks": [
+                  {
+                    "index": 1,
+                    "present": true
+                  },
+                  {
+                    "index": 2,
+                    "present": true
+                  },
+                  {
+                    "index": 3,
+                    "present": true
+                  }
+                ],
+                "hallucinations": []
+              }
+            },
+            "tone_adherence": {
+              "rating_1_5": 5.0,
+              "target_tone": "formal",
+              "detected_tone": "formal and concise"
+            },
+            "conciseness_structure": {
+              "has_subject": true,
+              "has_greeting": false,
+              "has_signoff": true,
+              "structure_score": 0.6667,
+              "word_count": 72,
+              "verbosity_score": 1.0
+            }
+          }
+        },
+        {
+          "id": "S02",
+          "intent": "Thank a former mentor and ask them to write a recommendation letter.",
+          "tone": "warm and sincere",
+          "facts": [
+            "I am applying to the graduate program at ETH Zurich, with a deadline of 30 September.",
+            "We worked together on the river-sediment project last year.",
+            "I would value your perspective and am asking whether you would write a letter of recommendation."
+          ],
+          "generated_email": "Subject: Recommendation request: ETH Zurich application\n\nHello,\n\nI hope you are doing well. I am currently preparing my application for the graduate program at ETH Zurich, and I find myself reflecting on our time working together on the river-sediment project last year. \n\nBecause of the guidance you provided during that project, I would truly value your perspective on my work. Would you be willing to write a letter of recommendation for my application? The deadline is 30 September. \n\nI understand this is a significant request, so please let me know if you have the capacity to take this on. Regardless, thank you for your continued support.\n\nBest,\n\n[Your Name]",
+          "scores": {
+            "factual_faithfulness": 0.0,
+            "tone_adherence": 0.75,
+            "conciseness_structure": 1.0
+          },
+          "details": {
+            "factual_faithfulness": {
+              "recall": 0.0,
+              "facts_present": 0,
+              "facts_total": 3,
+              "hallucinations": [],
+              "penalty": 0.0,
+              "judge_raw": {
+                "fact_checks": [],
+                "hallucinations": []
+              }
+            },
+            "tone_adherence": {
+              "rating_1_5": 4.0,
+              "target_tone": "warm and sincere",
+              "detected_tone": "warm and sincere"
+            },
+            "conciseness_structure": {
+              "has_subject": true,
+              "has_greeting": true,
+              "has_signoff": true,
+              "structure_score": 1.0,
+              "word_count": 110,
+              "verbosity_score": 1.0
+            }
+          }
+        },
+        {
+          "id": "S03",
+          "intent": "Escalate an ongoing production outage to the vendor's support lead and demand a status update.",
+          "tone": "urgent",
+          "facts": [
+            "Our payment API has been returning 502 errors since 09:15 UTC, and every checkout is failing.",
+            "We opened ticket #SR-88210 forty minutes ago and have had no response.",
+            "We need an acknowledgement and a realistic ETA within the next 15 minutes."
+          ],
+          "generated_email": "Subject: Urgent: Ongoing payment API outage - Ticket #SR-88210\n\nOur payment API has been returning 502 errors since 09:15 UTC, and every checkout is currently failing. \n\nWe opened ticket #SR-88210 forty minutes ago and have yet to receive a response. Given the impact on our operations, I need an acknowledgement of this issue and a realistic ETA for a fix within the next 15 minutes.\n\nPlease prioritize this immediately.\n\nRegards,\n\n[Your Name]",
+          "scores": {
+            "factual_faithfulness": 1.0,
+            "tone_adherence": 1.0,
+            "conciseness_structure": 0.8
+          },
+          "details": {
+            "factual_faithfulness": {
+              "recall": 1.0,
+              "facts_present": 3,
+              "facts_total": 3,
+              "hallucinations": [],
+              "penalty": 0.0,
+              "judge_raw": {
+                "fact_checks": [
+                  {
+                    "index": 1,
+                    "present": true
+                  },
+                  {
+                    "index": 2,
+                    "present": true
+                  },
+                  {
+                    "index": 3,
+                    "present": true
+                  }
+                ],
+                "hallucinations": []
+              }
+            },
+            "tone_adherence": {
+              "rating_1_5": 5.0,
+              "target_tone": "urgent",
+              "detected_tone": "urgent and demanding"
+            },
+            "conciseness_structure": {
+              "has_subject": true,
+              "has_greeting": false,
+              "has_signoff": true,
+              "structure_score": 0.6667,
+              "word_count": 74,
+              "verbosity_score": 1.0
+            }
+          }
+        },
+        {
+          "id": "S04",
+          "intent": "Invite a coworker to an informal lunch to catch up.",
+          "tone": "casual and friendly",
+          "facts": [
+            "I'm back in the Dhaka office next Thursday.",
+            "I'm suggesting lunch at the new Thai place near Banani around 1 pm.",
+            "I'd like to hear how onboarding the new hires has been going."
+          ],
+          "generated_email": "Subject: Lunch next Thursday?\n\nHi,\n\nI’ll be back in the Dhaka office next Thursday and would love to grab lunch. Are you free to try that new Thai place near Banani around 1 pm? I’m curious to hear how the onboarding process for the new hires has been going lately.\n\nLet me know if that works for you.\n\nBest,\n\n[Your Name]",
+          "scores": {
+            "factual_faithfulness": 1.0,
+            "tone_adherence": 1.0,
+            "conciseness_structure": 1.0
+          },
+          "details": {
+            "factual_faithfulness": {
+              "recall": 1.0,
+              "facts_present": 3,
+              "facts_total": 3,
+              "hallucinations": [],
+              "penalty": 0.0,
+              "judge_raw": {
+                "fact_checks": [
+                  {
+                    "index": 1,
+                    "present": true
+                  },
+                  {
+                    "index": 2,
+                    "present": true
+                  },
+                  {
+                    "index": 3,
+                    "present": true
+                  }
+                ],
+                "hallucinations": []
+              }
+            },
+            "tone_adherence": {
+              "rating_1_5": 5.0,
+              "target_tone": "casual and friendly",
+              "detected_tone": "casual and friendly"
+            },
+            "conciseness_structure": {
+              "has_subject": true,
+              "has_greeting": true,
+              "has_signoff": true,
+              "structure_score": 1.0,
+              "word_count": 63,
+              "verbosity_score": 1.0
+            }
+          }
+        },
+        {
+          "id": "S05",
+          "intent": "Apologize to a teammate for missing a shared deadline and propose a recovery plan.",
+          "tone": "empathetic and accountable",
+          "facts": [
+            "I missed Friday's deadline for my section of the quarterly report.",
+            "The delay was my fault; I underestimated the data-cleaning work.",
+            "I will have my section finished and reviewed by Tuesday midday."
+          ],
+          "generated_email": "Subject: Update on the quarterly report\n\nHi,\n\nI am writing to apologize for missing Friday's deadline for my section of the quarterly report. I underestimated the time required for the data-cleaning process, and the delay is entirely my fault.\n\nI have adjusted my schedule to prioritize this. I will have my section finished and fully reviewed by Tuesday midday. I appreciate your patience as I get this across the finish line.\n\nBest,\n\n[Your Name]",
+          "scores": {
+            "factual_faithfulness": 1.0,
+            "tone_adherence": 1.0,
+            "conciseness_structure": 1.0
+          },
+          "details": {
+            "factual_faithfulness": {
+              "recall": 1.0,
+              "facts_present": 3,
+              "facts_total": 3,
+              "hallucinations": [],
+              "penalty": 0.0,
+              "judge_raw": {
+                "fact_checks": [
+                  {
+                    "index": 1,
+                    "present": true
+                  },
+                  {
+                    "index": 2,
+                    "present": true
+                  },
+                  {
+                    "index": 3,
+                    "present": true
+                  }
+                ],
+                "hallucinations": []
+              }
+            },
+            "tone_adherence": {
+              "rating_1_5": 5.0,
+              "target_tone": "empathetic and accountable",
+              "detected_tone": "apologetic and accountable"
+            },
+            "conciseness_structure": {
+              "has_subject": true,
+              "has_greeting": true,
+              "has_signoff": true,
+              "structure_score": 1.0,
+              "word_count": 76,
+              "verbosity_score": 1.0
+            }
+          }
+        },
+        {
+          "id": "S06",
+          "intent": "Politely decline a client's request to add features without adjusting timeline or budget.",
+          "tone": "firm but courteous",
+          "facts": [
+            "The client has asked to add multi-language support to the current sprint.",
+            "The agreed scope and the 30 June delivery date did not include this feature.",
+            "I can provide a separate estimate for it as a phase-two addition."
+          ],
+          "generated_email": "Subject: Regarding the addition of multi-language support\n\nHello,\n\nThank you for the request to add multi-language support to the current sprint.\n\nAs we discussed, the agreed-upon scope and the 30 June delivery date do not include this feature. Adding it at this stage would require adjustments to our current project plan that we aren't in a position to make.\n\nI am happy to provide a separate estimate for this work as a phase-two addition once the current delivery is complete. Let me know if you would like me to draft that for your review.\n\nBest,\n\n[Your Name]",
+          "scores": {
+            "factual_faithfulness": 0.0,
+            "tone_adherence": 0.5,
+            "conciseness_structure": 1.0
+          },
+          "details": {
+            "factual_faithfulness": {
+              "recall": 0.0,
+              "facts_present": 0,
+              "facts_total": 3,
+              "hallucinations": [],
+              "penalty": 0.0,
+              "judge_raw": {
+                "fact_checks": [],
+                "hallucinations": [],
+                "detected_tone": "unknown",
+                "rating": 1,
+                "justification": "empty_response"
+              }
+            },
+            "tone_adherence": {
+              "rating_1_5": 3.0,
+              "target_tone": "firm but courteous",
+              "detected_tone": "firm and courteous"
+            },
+            "conciseness_structure": {
+              "has_subject": true,
+              "has_greeting": true,
+              "has_signoff": true,
+              "structure_score": 1.0,
+              "word_count": 102,
+              "verbosity_score": 1.0
+            }
+          }
+        },
+        {
+          "id": "S07",
+          "intent": "Congratulate the engineering team on shipping a major release.",
+          "tone": "enthusiastic",
+          "facts": [
+            "We shipped v2.0 of the platform last night, two days ahead of schedule.",
+            "The new search feature has already cut average query time by 60%.",
+            "Drinks are on the company this Friday to celebrate."
+          ],
+          "generated_email": "Subject: v2.0 release and performance update\n\nHi Team,\n\nWe shipped v2.0 of the platform last night, finishing two days ahead of schedule. The initial data looks great—the new search feature has already cut average query time by 60%.\n\nThis was a heavy lift, and the results speak for themselves. To celebrate the launch, drinks are on the company this Friday.\n\nBest,\n\n[Your Name]",
+          "scores": {
+            "factual_faithfulness": 1.0,
+            "tone_adherence": 1.0,
+            "conciseness_structure": 1.0
+          },
+          "details": {
+            "factual_faithfulness": {
+              "recall": 1.0,
+              "facts_present": 3,
+              "facts_total": 3,
+              "hallucinations": [],
+              "penalty": 0.0,
+              "judge_raw": {
+                "fact_checks": [
+                  {
+                    "index": 1,
+                    "present": true
+                  },
+                  {
+                    "index": 2,
+                    "present": true
+                  },
+                  {
+                    "index": 3,
+                    "present": true
+                  }
+                ],
+                "hallucinations": []
+              }
+            },
+            "tone_adherence": {
+              "rating_1_5": 5.0,
+              "target_tone": "enthusiastic",
+              "detected_tone": "upbeat and celebratory"
+            },
+            "conciseness_structure": {
+              "has_subject": true,
+              "has_greeting": true,
+              "has_signoff": true,
+              "structure_score": 1.0,
+              "word_count": 66,
+              "verbosity_score": 1.0
+            }
+          }
+        },
+        {
+          "id": "S08",
+          "intent": "Cold-email a researcher to propose a collaboration.",
+          "tone": "confident and persuasive",
+          "facts": [
+            "I read their recent paper on LLM-guided hyperparameter optimization and found it compelling.",
+            "I have built a comparable pipeline for white blood cell image classification with reproducible results.",
+            "I would like a 20-minute call to explore a possible joint benchmark study."
+          ],
+          "generated_email": "Subject: Collaboration inquiry: LLM-guided optimization\n\nI recently read your paper on LLM-guided hyperparameter optimization and found the methodology compelling. \n\nI have built a comparable pipeline for white blood cell image classification that is yielding reproducible results. Given the overlap in our approaches, I believe there is an opportunity to combine our findings. \n\nI would like to propose a 20-minute call to explore the potential for a joint benchmark study. Let me know if you have any availability in the coming weeks to discuss this.\n\nRegards,\n\n[Your Name]",
+          "scores": {
+            "factual_faithfulness": 1.0,
+            "tone_adherence": 0.5,
+            "conciseness_structure": 0.8
+          },
+          "details": {
+            "factual_faithfulness": {
+              "recall": 1.0,
+              "facts_present": 3,
+              "facts_total": 3,
+              "hallucinations": [],
+              "penalty": 0.0,
+              "judge_raw": {
+                "fact_checks": [
+                  {
+                    "index": 1,
+                    "present": true
+                  },
+                  {
+                    "index": 2,
+                    "present": true
+                  },
+                  {
+                    "index": 3,
+                    "present": true
+                  }
+                ],
+                "hallucinations": []
+              }
+            },
+            "tone_adherence": {
+              "rating_1_5": 3.0,
+              "target_tone": "confident and persuasive",
+              "detected_tone": "professional and courteous"
+            },
+            "conciseness_structure": {
+              "has_subject": true,
+              "has_greeting": false,
+              "has_signoff": true,
+              "structure_score": 0.6667,
+              "word_count": 90,
+              "verbosity_score": 1.0
+            }
+          }
+        },
+        {
+          "id": "S09",
+          "intent": "Confirm a meeting time and share the agenda.",
+          "tone": "direct and concise",
+          "facts": [
+            "I'm confirming our meeting for Wednesday at 3 pm.",
+            "It will be a 30-minute call on the Q3 roadmap.",
+            "I'll send the Google Meet link the morning of the meeting."
+          ],
+          "generated_email": "Subject: Meeting confirmation: Q3 roadmap\n\nHello,\n\nI am confirming our 30-minute meeting this Wednesday at 3 pm to discuss the Q3 roadmap. \n\nI will send the Google Meet link the morning of the meeting. \n\nRegards,\n\n[Your Name]",
+          "scores": {
+            "factual_faithfulness": 1.0,
+            "tone_adherence": 1.0,
+            "conciseness_structure": 1.0
+          },
+          "details": {
+            "factual_faithfulness": {
+              "recall": 1.0,
+              "facts_present": 3,
+              "facts_total": 3,
+              "hallucinations": [],
+              "penalty": 0.0,
+              "judge_raw": {
+                "fact_checks": [
+                  {
+                    "index": 1,
+                    "present": true
+                  },
+                  {
+                    "index": 2,
+                    "present": true
+                  },
+                  {
+                    "index": 3,
+                    "present": true
+                  }
+                ],
+                "hallucinations": []
+              }
+            },
+            "tone_adherence": {
+              "rating_1_5": 5.0,
+              "target_tone": "direct and concise",
+              "detected_tone": "direct and concise"
+            },
+            "conciseness_structure": {
+              "has_subject": true,
+              "has_greeting": true,
+              "has_signoff": true,
+              "structure_score": 1.0,
+              "word_count": 38,
+              "verbosity_score": 1.0
+            }
+          }
+        },
+        {
+          "id": "S10",
+          "intent": "Inform your manager that a project milestone will slip and propose a mitigation.",
+          "tone": "diplomatic and measured",
+          "facts": [
+            "The data-labeling vendor delivered only 60% of the annotations on time.",
+            "As a result, model training will start about a week later than planned.",
+            "I'm proposing we parallelize the evaluation setup now to recover most of the lost time."
+          ],
+          "generated_email": "Subject: Update on project timeline and mitigation plan\n\nHi,\n\nI am writing to let you know that our model training will start about a week later than planned. The data-labeling vendor delivered only 60% of the annotations on time, which has affected our current schedule.\n\nTo recover most of this lost time, I propose we parallelize the evaluation setup now. This should allow us to stay on track once the remaining data arrives. \n\nLet me know if you have any questions or if you would like to discuss this approach further.\n\nBest,\n\n[Your Name]",
+          "scores": {
+            "factual_faithfulness": 1.0,
+            "tone_adherence": 1.0,
+            "conciseness_structure": 1.0
+          },
+          "details": {
+            "factual_faithfulness": {
+              "recall": 1.0,
+              "facts_present": 3,
+              "facts_total": 3,
+              "hallucinations": [],
+              "penalty": 0.0,
+              "judge_raw": {
+                "fact_checks": [
+                  {
+                    "index": 1,
+                    "present": true
+                  },
+                  {
+                    "index": 2,
+                    "present": true
+                  },
+                  {
+                    "index": 3,
+                    "present": true
+                  }
+                ],
+                "hallucinations": []
+              }
+            },
+            "tone_adherence": {
+              "rating_1_5": 5.0,
+              "target_tone": "diplomatic and measured",
+              "detected_tone": "diplomatic and measured"
+            },
+            "conciseness_structure": {
+              "has_subject": true,
+              "has_greeting": true,
+              "has_signoff": true,
+              "structure_score": 1.0,
+              "word_count": 95,
+              "verbosity_score": 1.0
+            }
+          }
+        }
+      ]
+    }
+  }
+}
